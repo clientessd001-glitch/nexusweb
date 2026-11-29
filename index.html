@@ -2841,6 +2841,32 @@
         video.src = url;
       });
     }
+    async function extractPdfThumb(file) {
+      if (!window.pdfjsLib) return null;
+      const isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(file.name);
+      if (!isPdf || file.size > 30 * 1024 * 1024) return null;
+      try {
+        const ab = await file.arrayBuffer();
+        const data = new Uint8Array(ab);
+        let pdfDoc;
+        try {
+          pdfDoc = await pdfjsLib.getDocument({ data }).promise;
+        } catch (e) {
+          pdfDoc = await pdfjsLib.getDocument({ data, disableWorker: true }).promise;
+        }
+        const page = await pdfDoc.getPage(1);
+        const vp0 = page.getViewport({ scale: 1 });
+        const scale = Math.min(1, 320 / Math.max(vp0.width || 1, vp0.height || 1));
+        const viewport = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(viewport.width));
+        canvas.height = Math.max(1, Math.round(viewport.height));
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        return await new Promise((resolve) => canvas.toBlob(b => resolve(b || null), 'image/jpeg', 0.8));
+      } catch (e) {
+        return null;
+      }
+    }
 
     function notifyNativeBackgroundUpload(isActive) {
       if (window.AndroidBridge && typeof window.AndroidBridge.setUploadActive === 'function') {
@@ -3043,7 +3069,7 @@
       refreshIcons();
     }
 
-    async function uploadTaskResumableChunks(task) {
+async function uploadTaskResumableChunks(task) {
       const { Api, Buffer } = state.gramjsLib;
       const pendingParts = [];
       for (let i = 0; i < task.totalParts; i++) {
@@ -3068,11 +3094,22 @@
           attempt++;
           try {
             if (!state.client.connected) await state.client.connect();
-            if (task.isBig) {
-              await state.client.invoke(new Api.upload.SaveBigFilePart({ fileId: task.fileId, filePart: partIndex, fileTotalParts: task.totalParts, bytes: chunkBuf }));
-            } else {
-              await state.client.invoke(new Api.upload.SaveFilePart({ fileId: task.fileId, filePart: partIndex, bytes: chunkBuf }));
-            }
+
+            const req = task.isBig
+              ? new Api.upload.SaveBigFilePart({ fileId: task.fileId, filePart: partIndex, fileTotalParts: task.totalParts, bytes: chunkBuf })
+              : new Api.upload.SaveFilePart({ fileId: task.fileId, filePart: partIndex, bytes: chunkBuf });
+
+            await Promise.race([
+              downloadWithTimeout(state.client.invoke(req), 25000),
+              new Promise((_, reject) => {
+                const iv = setInterval(() => {
+                  if (task.status === 'paused') { clearInterval(iv); reject(new Error('UPLOAD_PAUSED')); }
+                  else if (task.status === 'cancelled') { clearInterval(iv); reject(new Error('UPLOAD_CANCELLED')); }
+                }, 300);
+                setTimeout(() => clearInterval(iv), 26000);
+              })
+            ]);
+
             task.completedParts.add(partIndex);
             task.uploadedBytes = Math.min(task.totalSize, task.completedParts.size * SSD_UPLOAD_CHUNK_SIZE);
             sessionBytes += chunkBuf.length;
@@ -3166,7 +3203,19 @@
                 } catch (e) {}
               }
             }
-
+            const isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(file.name);
+            if (!uploadedThumb && isPdf) {
+              const pdfThumbBlob = await extractPdfThumb(file);
+              if (pdfThumbBlob) {
+                try {
+                  const tAb = await pdfThumbBlob.arrayBuffer();
+                  const tBuf = Buffer.from(new Uint8Array(tAb));
+                  const tId = generateSafeFileId();
+                  await state.client.invoke(new Api.upload.SaveFilePart({ fileId: tId, filePart: 0, bytes: tBuf }));
+                  uploadedThumb = new Api.InputFile({ id: tId, parts: 1, name: 'thumb.jpg', md5Checksum: '' });
+                } catch (e) {}
+              }
+            }
             const docMedia = new Api.InputMediaUploadedDocument({
               file: inputFile,
               thumb: uploadedThumb,
@@ -4411,13 +4460,19 @@
       if (labelEl) labelEl.textContent = `${Math.round(state.previewZoom * 100)}%`;
     }
 
-    async function loadPdfIntoCanvas(fileKey, canvasId, pageNum = 1, scale = 1.2) {
+async function loadPdfIntoCanvas(fileKey, canvasId, pageNum = 1, scale = 1.2) {
       const entry = state.previewCache[fileKey];
       if (!entry || !entry.blob || !window.pdfjsLib) return;
       try {
         if (!entry.pdfDoc) {
           const ab = await entry.blob.arrayBuffer();
-          entry.pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(ab) }).promise;
+          const data = new Uint8Array(ab);
+          try {
+            entry.pdfDoc = await pdfjsLib.getDocument({ data }).promise;
+          } catch (workerErr) {
+            // Fallback para WebView Android caso o worker externo falhe
+            entry.pdfDoc = await pdfjsLib.getDocument({ data, disableWorker: true }).promise;
+          }
         }
         state.pdfDoc = entry.pdfDoc;
         state.pdfTotalPages = entry.pdfDoc.numPages;
@@ -4434,6 +4489,17 @@
 
         const lbl = document.getElementById(canvasId + '-page-label');
         if (lbl) lbl.textContent = `${state.pdfPage} / ${state.pdfTotalPages}`;
+
+        // Salva a página 1 como miniatura na grade e no cache local (320px)
+        const currentThumb = state.thumbnailUrls[fileKey];
+        if (state.pdfPage === 1 && (!currentThumb || !currentThumb.startsWith('blob:'))) {
+          canvas.toBlob(async (blob) => {
+            if (!blob || blob.size < 300) return;
+            const thumbBlob = await compressBlobToThumb(blob, 320);
+            saveCachedThumbBlob(fileKey, thumbBlob);
+            applyThumbBlobToCard(fileKey, thumbBlob);
+          }, 'image/jpeg', 0.8);
+        }
       } catch (e) {
         showToast('Erro no PDF', 'Não foi possível renderizar este PDF.', 'danger');
       }
