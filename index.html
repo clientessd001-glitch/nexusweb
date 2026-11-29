@@ -586,14 +586,18 @@
           <span class="sb-hide">Bloqueio Rápido (Alt+L)</span>
         </button>
 
-        <div class="grid grid-cols-2 gap-1.5 sb-hide">
-          <button type="button" onclick="openAboutModal()" class="flex items-center justify-center gap-1.5 rounded-xl border border-[#1e293b] bg-[#111827] py-2 px-2 text-[11px] font-medium text-slate-300 hover:border-[#06b6d4]/50 hover:text-cyan-300 transition">
+        <div class="grid grid-cols-3 gap-1.5 sb-hide">
+          <button type="button" onclick="openCacheModal()" class="flex items-center justify-center gap-1 rounded-xl border border-[#1e293b] bg-[#111827] py-2 px-2 text-[11px] font-medium text-slate-300 hover:border-[#06b6d4]/50 hover:text-cyan-300 transition">
+            <i data-lucide="database" class="h-3.5 w-3.5 text-[#06b6d4]"></i>
+            <span>Cache</span>
+          </button>
+          <button type="button" onclick="openAboutModal()" class="flex items-center justify-center gap-1 rounded-xl border border-[#1e293b] bg-[#111827] py-2 px-2 text-[11px] font-medium text-slate-300 hover:border-[#06b6d4]/50 hover:text-cyan-300 transition">
             <i data-lucide="info" class="h-3.5 w-3.5 text-[#06b6d4]"></i>
             <span>Sobre</span>
           </button>
-          <button type="button" onclick="handleLogout()" class="flex items-center justify-center gap-1.5 rounded-xl border border-[#1e293b] bg-[#111827] py-2 px-2 text-[11px] font-medium text-rose-300 hover:border-[#dc2626]/60 hover:bg-[#dc2626]/20 hover:text-white transition">
+          <button type="button" onclick="handleLogout()" class="flex items-center justify-center gap-1 rounded-xl border border-[#1e293b] bg-[#111827] py-2 px-2 text-[11px] font-medium text-rose-300 hover:border-[#dc2626]/60 hover:bg-[#dc2626]/20 hover:text-white transition">
             <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
-            <span>Desconectar</span>
+            <span>Sair</span>
           </button>
         </div>
       </div>
@@ -716,7 +720,7 @@
       <div id="uq-items-body" class="max-h-64 overflow-y-auto p-3 space-y-2"></div>
     </div>
 
-    <!-- BARRA DE AÇÕES EM MASSA (SELEÇÃO MÚLTIPLA CORRIGIDA) -->
+    <!-- BARRA DE AÇÕES EM MASSA -->
     <div id="bulk-action-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] hidden w-[calc(100vw-1rem)] max-w-lg items-center justify-between gap-1.5 rounded-2xl border border-[#06b6d4]/70 bg-[#0d1324] px-3 py-2.5 shadow-2xl animate-fade-up">
       <div class="flex items-center gap-2 shrink-0">
         <span id="bulk-count-label" class="rounded-lg bg-[#06b6d4]/15 px-2 py-1 font-mono text-xs font-bold text-[#06b6d4]">0</span>
@@ -921,7 +925,7 @@
           </div>
           <div>
             <h3 class="text-lg font-bold text-white">SSD Nexus (NexusCloud)</h3>
-            <span class="rounded bg-[#06b6d4]/15 px-2 py-0.5 font-mono text-[11px] text-[#06b6d4]">Workspace v3.16</span>
+            <span class="rounded bg-[#06b6d4]/15 px-2 py-0.5 font-mono text-[11px] text-[#06b6d4]">Workspace v3.17</span>
           </div>
         </div>
         <button type="button" onclick="closeAboutModal()" aria-label="Fechar" class="rounded-lg p-1.5 text-slate-400 hover:text-white">
@@ -936,7 +940,7 @@
         </div>
         <div class="flex justify-between border-b border-[#1e293b] pb-2">
           <span class="text-slate-400">Recursos</span>
-          <span class="font-mono text-emerald-400">Preview Rápido + Upload Híbrido + Auto-Sync</span>
+          <span class="font-mono text-emerald-400">Cache 320px + Capa Vídeo + Mobile</span>
         </div>
         <div class="flex justify-between">
           <span class="text-slate-400">Segurança</span>
@@ -945,6 +949,50 @@
       </div>
       <div class="mt-5 flex justify-end">
         <button type="button" onclick="closeAboutModal()" class="rounded-xl bg-gradient-to-r from-[#2563eb] to-[#06b6d4] px-5 py-2 text-xs font-semibold text-white hover:brightness-110 transition">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CACHE LOCAL DE MINIATURAS -->
+  <div id="modal-cache" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#060913]/85 backdrop-blur-md p-4">
+    <div class="w-full max-w-sm rounded-3xl nexus-glass p-6 shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#06b6d4]/15 text-[#06b6d4] border border-[#06b6d4]/35">
+            <i data-lucide="database" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Cache de Miniaturas</h3>
+            <p class="text-xs text-slate-400">Armazenamento local neste aparelho</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCacheModal()" aria-label="Fechar" class="rounded-lg p-1.5 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2.5 rounded-2xl border border-[#1e293b] bg-[#060913] p-4 text-xs">
+        <div class="flex justify-between border-b border-[#1e293b] pb-2">
+          <span class="text-slate-400">Miniaturas salvas</span>
+          <span id="cache-items-count" class="font-mono font-bold text-white">Calculando...</span>
+        </div>
+        <div class="flex justify-between border-b border-[#1e293b] pb-2">
+          <span class="text-slate-400">Espaço ocupado</span>
+          <span id="cache-total-size" class="font-mono font-bold text-[#06b6d4]">0 B</span>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed pt-1">
+          Limpar o cache libera espaço no aparelho sem apagar nenhum arquivo da sua nuvem.
+        </p>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between gap-2">
+        <button id="btn-clear-thumb-cache" type="button" onclick="clearThumbCacheAction()" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#dc2626]/45 bg-[#dc2626]/15 py-2.5 px-3 text-xs font-semibold text-rose-300 hover:bg-[#dc2626] hover:text-white transition">
+          <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+          <span>Limpar Cache</span>
+        </button>
+        <button type="button" onclick="closeCacheModal()" class="rounded-xl border border-[#1e293b] bg-[#111827] py-2.5 px-4 text-xs font-medium text-slate-300 hover:text-white transition">
+          Fechar
+        </button>
       </div>
     </div>
   </div>
@@ -1157,7 +1205,7 @@
 
       if (!savedSession) {
         try {
-          const opts = { connectionRetries: 5, useWSS: true, deviceModel: 'SSD Nexus', systemVersion: 'Web', appVersion: '3.16.0' };
+          const opts = { connectionRetries: 5, useWSS: true, deviceModel: 'SSD Nexus', systemVersion: 'Web', appVersion: '3.17.0' };
           if (Logger) { try { opts.baseLogger = new Logger('error'); } catch (e) {} }
           state.client = new TelegramClient(new StringSession(''), Number(SSD_API_CONFIG.api_id), String(SSD_API_CONFIG.api_hash), opts);
         } catch (e) {}
@@ -1186,7 +1234,7 @@
 
       try {
         if (state.client) { try { await state.client.disconnect(); } catch (e) {} state.client = null; }
-        const clientOptions = { connectionRetries: 4, useWSS: true, deviceModel: 'SSD Nexus', systemVersion: 'Web', appVersion: '3.16.0' };
+        const clientOptions = { connectionRetries: 4, useWSS: true, deviceModel: 'SSD Nexus', systemVersion: 'Web', appVersion: '3.17.0' };
         if (Logger) { try { clientOptions.baseLogger = new Logger('error'); } catch (e) {} }
         const client = new TelegramClient(new StringSession(savedSession), Number(SSD_API_CONFIG.api_id), String(SSD_API_CONFIG.api_hash), clientOptions);
         if (typeof client.setLogLevel === 'function') { try { client.setLogLevel('error'); } catch (e) {} }
@@ -1671,7 +1719,7 @@
         const { TelegramClient, Logger, StringSession } = state.gramjsLib;
         if (state.client) { try { await state.client.disconnect(); } catch (e) {} }
 
-        const opts = { connectionRetries: 4, useWSS: true, deviceModel: 'SSD Nexus', systemVersion: 'Web', appVersion: '3.16.0' };
+        const opts = { connectionRetries: 4, useWSS: true, deviceModel: 'SSD Nexus', systemVersion: 'Web', appVersion: '3.17.0' };
         if (Logger) { try { opts.baseLogger = new Logger('error'); } catch (e) {} }
 
         state.client = new TelegramClient(
@@ -2706,7 +2754,7 @@
       setTimeout(() => { if (card.parentNode) card.remove(); }, 10000);
     }
 
-    // 11. FILA DE UPLOAD HÍBRIDO (6 BLOCOS SIMULTÂNEOS • PREVIEW EM FOTOS + FALLBACK AUTOMÁTICO)
+    // 11. FILA DE UPLOAD HÍBRIDO + CAPA AUTOMÁTICA EM VÍDEOS
     const SSD_UPLOAD_CHUNK_SIZE = 512 * 1024;
     const SSD_BIG_FILE_THRESHOLD = 10 * 1024 * 1024;
     const SSD_MAX_FILE_SIZE = 2 * 1024 * 1024 * 1024;
@@ -2750,10 +2798,45 @@
           URL.revokeObjectURL(url);
           resolve(meta);
         };
-        const timer = setTimeout(() => finish(null), 3500);
-        video.preload = 'metadata';
+        const timer = setTimeout(() => finish(null), 5000);
+        video.preload = 'auto';
         video.muted = true;
-        video.onloadedmetadata = () => finish({ duration: Math.max(0, Math.round(video.duration || 0)), w: video.videoWidth || 0, h: video.videoHeight || 0 });
+        video.playsInline = true;
+
+        video.onloadeddata = () => {
+          const baseMeta = {
+            duration: Math.max(0, Math.round(video.duration || 0)),
+            w: video.videoWidth || 0,
+            h: video.videoHeight || 0,
+            thumbBlob: null
+          };
+          try {
+            const targetTime = Math.min(0.5, (video.duration || 0) / 4);
+            video.currentTime = isFinite(targetTime) && targetTime > 0 ? targetTime : 0;
+          } catch (e) {
+            finish(baseMeta);
+          }
+        };
+
+        video.onseeked = () => {
+          const w = video.videoWidth || 320;
+          const h = video.videoHeight || 180;
+          const baseMeta = { duration: Math.max(0, Math.round(video.duration || 0)), w, h, thumbBlob: null };
+          try {
+            const scale = Math.min(1, 320 / Math.max(w, h));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(w * scale));
+            canvas.height = Math.max(1, Math.round(h * scale));
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob((blob) => {
+              baseMeta.thumbBlob = blob || null;
+              finish(baseMeta);
+            }, 'image/jpeg', 0.78);
+          } catch (e) {
+            finish(baseMeta);
+          }
+        };
+
         video.onerror = () => finish(null);
         video.src = url;
       });
@@ -3041,7 +3124,7 @@
       state.uploadWorkerRunning = true;
 
       try {
-        const { Api } = state.gramjsLib;
+        const { Api, Buffer } = state.gramjsLib;
         while (true) {
           const nextTask = state.uploadQueue.find(t => t.status === 'queued');
           if (!nextTask) break;
@@ -3066,15 +3149,27 @@
             const isVideo = (file.type && file.type.startsWith('video/')) || /\.(mp4|mov|m4v|webm|mkv|avi)$/i.test(file.name);
 
             const attributes = [new Api.DocumentAttributeFilename({ fileName: file.name })];
+            let uploadedThumb = undefined;
+
             if (isVideo) {
               const vMeta = await extractVideoMetadata(file);
               if (vMeta && vMeta.w > 0 && vMeta.h > 0) {
                 attributes.push(new Api.DocumentAttributeVideo({ duration: vMeta.duration, w: vMeta.w, h: vMeta.h, supportsStreaming: true }));
               }
+              if (vMeta && vMeta.thumbBlob) {
+                try {
+                  const tAb = await vMeta.thumbBlob.arrayBuffer();
+                  const tBuf = Buffer.from(new Uint8Array(tAb));
+                  const tId = generateSafeFileId();
+                  await state.client.invoke(new Api.upload.SaveFilePart({ fileId: tId, filePart: 0, bytes: tBuf }));
+                  uploadedThumb = new Api.InputFile({ id: tId, parts: 1, name: 'thumb.jpg', md5Checksum: '' });
+                } catch (e) {}
+              }
             }
 
             const docMedia = new Api.InputMediaUploadedDocument({
               file: inputFile,
+              thumb: uploadedThumb,
               mimeType: file.type || (isVideo ? 'video/mp4' : 'application/octet-stream'),
               attributes,
               forceFile: !isVideo
@@ -3516,11 +3611,227 @@
       return Boolean(file && (String(file.ext || '').toUpperCase() === 'PDF' || String(file.mimeType || '').toLowerCase() === 'application/pdf'));
     }
 
-    // PREVIEW RÁPIDO SOB DEMANDA (THUMB 0 DIRETO + PRIORIDADE AO ABRIR ARQUIVO)
+    // CACHE LOCAL DE MINIATURAS (INDEXEDDB COMPRIMIDO EM 320PX) + FILA MOBILE COM TIMEOUT
+    const THUMB_DB_NAME = 'ssd_nexus_thumbs_v1';
+    let thumbDbPromise = null;
+
+    function openThumbDb() {
+      if (thumbDbPromise) return thumbDbPromise;
+      thumbDbPromise = new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(THUMB_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains('thumbs')) req.result.createObjectStore('thumbs');
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+      return thumbDbPromise;
+    }
+
+    async function getCachedThumbBlob(key) {
+      const db = await openThumbDb();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('thumbs', 'readonly');
+          const req = tx.objectStore('thumbs').get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    async function saveCachedThumbBlob(key, blob) {
+      const db = await openThumbDb();
+      if (!db || !blob) return;
+      try {
+        const tx = db.transaction('thumbs', 'readwrite');
+        tx.objectStore('thumbs').put(blob, key);
+      } catch (e) {}
+    }
+
+    async function deleteCachedThumbBlob(key) {
+      const db = await openThumbDb();
+      if (!db) return;
+      try {
+        const tx = db.transaction('thumbs', 'readwrite');
+        tx.objectStore('thumbs').delete(key);
+      } catch (e) {}
+    }
+
+    async function getThumbCacheStats() {
+      const db = await openThumbDb();
+      if (!db) return { count: 0, bytes: 0 };
+      return new Promise((resolve) => {
+        let count = 0;
+        let bytes = 0;
+        try {
+          const tx = db.transaction('thumbs', 'readonly');
+          const req = tx.objectStore('thumbs').openCursor();
+          req.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              count++;
+              if (cursor.value && typeof cursor.value.size === 'number') bytes += cursor.value.size;
+              cursor.continue();
+            } else {
+              resolve({ count, bytes });
+            }
+          };
+          req.onerror = () => resolve({ count, bytes });
+        } catch (e) {
+          resolve({ count, bytes });
+        }
+      });
+    }
+
+    async function clearAllCachedThumbs() {
+      const db = await openThumbDb();
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('thumbs', 'readwrite');
+          tx.objectStore('thumbs').clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) { resolve(false); }
+      });
+    }
+
+    async function openCacheModal() {
+      const m = document.getElementById('modal-cache');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('cache-items-count').textContent = 'Calculando...';
+      document.getElementById('cache-total-size').textContent = '...';
+      refreshIcons();
+
+      const stats = await getThumbCacheStats();
+      document.getElementById('cache-items-count').textContent = `${stats.count} ${stats.count === 1 ? 'item' : 'itens'}`;
+      document.getElementById('cache-total-size').textContent = formatFileSize(stats.bytes);
+    }
+
+    function closeCacheModal() {
+      const m = document.getElementById('modal-cache');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function clearThumbCacheAction() {
+      await clearAllCachedThumbs();
+      Object.keys(state.thumbnailUrls).forEach(k => {
+        const url = state.thumbnailUrls[k];
+        if (typeof url === 'string' && url.startsWith('blob:')) { try { URL.revokeObjectURL(url); } catch (e) {} }
+        delete state.thumbnailUrls[k];
+      });
+      state.thumbQueue = [];
+      document.getElementById('cache-items-count').textContent = '0 itens';
+      document.getElementById('cache-total-size').textContent = '0 B';
+      renderWorkspaceFiles();
+      showToast('Cache Limpo', 'Miniaturas locais removidas com sucesso.', 'success');
+    }
+
+    function compressBlobToThumb(blob, maxDim = 320) {
+      return new Promise((resolve) => {
+        if (!blob || blob.size <= 45 * 1024) { resolve(blob); return; }
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob((out) => {
+              URL.revokeObjectURL(url);
+              resolve(out || blob);
+            }, 'image/jpeg', 0.78);
+          } catch (e) {
+            URL.revokeObjectURL(url);
+            resolve(blob);
+          }
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(blob); };
+        img.src = url;
+      });
+    }
+
+    function captureVideoThumbFromUrl(fileKey, videoUrl) {
+      if (!fileKey || !videoUrl) return;
+      const current = state.thumbnailUrls[fileKey];
+      if (current && current.startsWith('blob:')) return;
+
+      const video = document.createElement('video');
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      let done = false;
+      const cleanup = () => {
+        if (done) return;
+        done = true;
+        video.removeAttribute('src');
+        try { video.load(); } catch (e) {}
+      };
+      const timer = setTimeout(cleanup, 6000);
+
+      video.onloadeddata = () => {
+        try {
+          const target = Math.min(0.5, (video.duration || 0) / 4);
+          video.currentTime = isFinite(target) && target > 0 ? target : 0;
+        } catch (e) { clearTimeout(timer); cleanup(); }
+      };
+
+      video.onseeked = () => {
+        clearTimeout(timer);
+        try {
+          const w = video.videoWidth || 320;
+          const h = video.videoHeight || 180;
+          const scale = Math.min(1, 320 / Math.max(w, h));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(w * scale));
+          canvas.height = Math.max(1, Math.round(h * scale));
+          canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => {
+            cleanup();
+            if (!blob) return;
+            saveCachedThumbBlob(fileKey, blob);
+            applyThumbBlobToCard(fileKey, blob);
+          }, 'image/jpeg', 0.78);
+        } catch (e) { cleanup(); }
+      };
+
+      video.onerror = () => { clearTimeout(timer); cleanup(); };
+      video.src = videoUrl;
+    }
+
+    function applyThumbBlobToCard(fileKey, blob) {
+      const url = URL.createObjectURL(blob);
+      state.thumbnailUrls[fileKey] = url;
+      const imgEl = document.querySelector(`img[data-thumb-key="${fileKey}"]`);
+      const fallbackEl = document.querySelector(`[data-thumb-fallback="${fileKey}"]`);
+      if (imgEl) {
+        imgEl.src = url;
+        imgEl.classList.remove('hidden');
+        if (fallbackEl) fallbackEl.classList.add('hidden');
+      }
+    }
+
     let thumbObserver = null;
+    const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    function downloadWithTimeout(promise, ms = 10000) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('THUMB_TIMEOUT')), ms))
+      ]);
+    }
 
     function initThumbObserver() {
       if (thumbObserver) thumbObserver.disconnect();
+
       thumbObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
@@ -3530,7 +3841,7 @@
           thumbObserver.unobserve(box);
           enqueueThumbnailLoad(fileKey, true);
         });
-      }, { rootMargin: '400px 0px' });
+      }, { root: null, rootMargin: '250px 0px' });
 
       document.querySelectorAll('img[data-thumb-key]').forEach(img => {
         const key = img.getAttribute('data-thumb-key');
@@ -3554,14 +3865,26 @@
       const current = state.thumbnailUrls[fileKey];
       if (current && current !== 'none') return;
       state.thumbnailUrls[fileKey] = 'queued';
-      if (priority) state.thumbQueue.unshift(fileKey);
-      else state.thumbQueue.push(fileKey);
+      if (priority) {
+        state.thumbQueue.unshift(fileKey);
+        if (state.thumbQueue.length > 30) {
+          const dropped = state.thumbQueue.pop();
+          if (dropped && state.thumbnailUrls[dropped] === 'queued') {
+            delete state.thumbnailUrls[dropped];
+          }
+        }
+      } else {
+        state.thumbQueue.push(fileKey);
+      }
       processThumbnailQueue();
     }
 
     async function processThumbnailQueue() {
       if (state.pauseThumbsForPreview) return;
-      while (state.activeThumbWorkers < 4 && state.thumbQueue.length > 0 && !state.pauseThumbsForPreview) {
+      const maxWorkers = isMobileDevice ? 2 : 4;
+      const maxFallbackBytes = isMobileDevice ? 2 * 1024 * 1024 : 6 * 1024 * 1024;
+
+      while (state.activeThumbWorkers < maxWorkers && state.thumbQueue.length > 0 && !state.pauseThumbsForPreview) {
         const fileKey = state.thumbQueue.shift();
         const rawMsg = state.rawMessagesByKey.get(fileKey);
         const fileObj = state.cloudFiles.find(f => f.key === fileKey);
@@ -3573,43 +3896,55 @@
         state.activeThumbWorkers++;
         (async () => {
           try {
-      let data = null;
-            try {
-              const photoSizes = (rawMsg.photo && rawMsg.photo.sizes) || (rawMsg.media && rawMsg.media.photo && rawMsg.media.photo.sizes) || null;
-              const docThumbs = (rawMsg.media && rawMsg.media.document && rawMsg.media.document.thumbs) || null;
-              const list = Array.isArray(photoSizes) ? photoSizes : (Array.isArray(docThumbs) ? docThumbs : null);
-
-              let bestThumb = 1;
-              if (list && list.length > 0) {
-                const crispIdx = list.findIndex(s => s && s.className !== 'PhotoStrippedSize' && (s.type === 'm' || s.type === 's' || s.type === 'x' || (s.w && s.w >= 160)));
-                if (crispIdx >= 0) bestThumb = crispIdx;
-                else bestThumb = list.length > 1 ? 1 : 0;
-              } else {
-                bestThumb = 0;
-              }
-
-              data = await state.client.downloadMedia(rawMsg, { thumb: bestThumb });
-            } catch (e) {
-              try { data = await state.client.downloadMedia(rawMsg, { thumb: 0 }); } catch (e2) {}
+            // 1. Tenta carregar instantaneamente do cache local (IndexedDB)
+            const cachedBlob = await getCachedThumbBlob(fileKey);
+            if (cachedBlob && cachedBlob.size > 0) {
+              applyThumbBlobToCard(fileKey, cachedBlob);
+              return;
             }
 
-            if ((!data || data.length === 0) && fileObj && fileObj.category === 'photos' && fileObj.sizeBytes > 0 && fileObj.sizeBytes <= 800 * 1024) {
+            let data = null;
+            let usedFullFallback = false;
+            const photoSizes = (rawMsg.photo && rawMsg.photo.sizes) || (rawMsg.media && rawMsg.media.photo && rawMsg.media.photo.sizes) || null;
+            const docThumbs = (rawMsg.media && rawMsg.media.document && rawMsg.media.document.thumbs) || null;
+            const list = Array.isArray(photoSizes) ? photoSizes : (Array.isArray(docThumbs) ? docThumbs : null);
+
+            if (list && list.length > 0) {
+              let bestThumb = list.findIndex(s =>
+                s &&
+                s.className !== 'PhotoStrippedSize' &&
+                s.className !== 'VideoSize' &&
+                (s.type === 'm' || s.type === 's' || s.type === 'x' || (s.w && s.w >= 160))
+              );
+              if (bestThumb < 0) {
+                bestThumb = list.findIndex(s => s && s.className !== 'PhotoStrippedSize' && s.className !== 'VideoSize');
+              }
+              if (bestThumb < 0) bestThumb = 0;
+
               try {
-                data = await state.client.downloadMedia(rawMsg);
+                data = await downloadWithTimeout(state.client.downloadMedia(rawMsg, { thumb: bestThumb }), 10000);
+              } catch (e) {
+                if (bestThumb !== 0) {
+                  try { data = await downloadWithTimeout(state.client.downloadMedia(rawMsg, { thumb: 0 }), 8000); } catch (e2) {}
+                }
+              }
+            }
+
+            if ((!data || data.length === 0) && fileObj && fileObj.category === 'photos' && fileObj.sizeBytes > 0 && fileObj.sizeBytes <= maxFallbackBytes) {
+              try {
+                data = await downloadWithTimeout(state.client.downloadMedia(rawMsg), 12000);
+                if (data && data.length > 0) usedFullFallback = true;
               } catch (e) {}
             }
 
             if (data && data.length > 0) {
               const mime = (fileObj && fileObj.mimeType && fileObj.mimeType.startsWith('image/')) ? fileObj.mimeType : 'image/jpeg';
-              const url = URL.createObjectURL(new Blob([data], { type: mime }));
-              state.thumbnailUrls[fileKey] = url;
-              const imgEl = document.querySelector(`img[data-thumb-key="${fileKey}"]`);
-              const fallbackEl = document.querySelector(`[data-thumb-fallback="${fileKey}"]`);
-              if (imgEl) {
-                imgEl.src = url;
-                imgEl.classList.remove('hidden');
-                if (fallbackEl) fallbackEl.classList.add('hidden');
+              let finalBlob = new Blob([data], { type: mime });
+              if (usedFullFallback || finalBlob.size > 60 * 1024) {
+                finalBlob = await compressBlobToThumb(finalBlob, 320);
               }
+              saveCachedThumbBlob(fileKey, finalBlob);
+              applyThumbBlobToCard(fileKey, finalBlob);
             } else {
               state.thumbnailUrls[fileKey] = 'none';
             }
@@ -3952,6 +4287,7 @@
         state.rawMessagesByKey.delete(fileKey);
         state.favoriteKeys.delete(fileKey);
         delete state.fileFolderMap[fileKey];
+        deleteCachedThumbBlob(fileKey);
         state.confirmDeleteKey = null;
         if (state.previewItemKey === fileKey) closePreviewDrawer(false);
         saveFavoriteKeys();
@@ -4010,7 +4346,11 @@
         (isPdfFile(file) && file.sizeBytes <= 50 * 1024 * 1024) ||
         (isTextPreviewable(file) && file.sizeBytes <= 2 * 1024 * 1024);
 
-      if (cached || !canInlinePreview) { renderPreviewDrawer(file, { loading: false }); return; }
+      if (cached || !canInlinePreview) {
+        renderPreviewDrawer(file, { loading: false });
+        if (cached && cached.url && file.category === 'videos') captureVideoThumbFromUrl(file.key, cached.url);
+        return;
+      }
 
       renderPreviewDrawer(file, { loading: true, progress: 5 });
       const result = await downloadFileDataOnDemand(file, (pct) => {
@@ -4021,6 +4361,10 @@
           if (lbl) lbl.textContent = `${pct}%`;
         }
       });
+
+      if (result && result.url && file.category === 'videos') {
+        captureVideoThumbFromUrl(file.key, result.url);
+      }
 
       if (state.previewItemKey === fileKey) renderPreviewDrawer(file, { loading: false, error: !result });
     }
@@ -4180,7 +4524,6 @@
       if (imgEl) imgEl.style.transform = `scale(${state.fsZoom}) rotate(${state.fsRot}deg)`;
     }
 
-    // Gesto de pinça com 2 dedos (Pinch-to-Zoom) na tela cheia
     (function setupPinchZoom() {
       const stage = document.getElementById('fs-media-stage');
       if (!stage) return;
@@ -4509,6 +4852,7 @@
 
     async function handleLogout() {
       revokeAllObjectUrls();
+      await clearAllCachedThumbs();
       stopAutoSyncWatcher();
       state.cloudLoadToken++;
       closePreviewDrawer(false);
@@ -4537,7 +4881,7 @@
       state.hasMoreFiles = false;
       state.rawMessagesByKey.clear();
       state.currentPhoneCodeHash = '';
-      showToast('Conta Desconectada', 'Sessão e vínculo deste aparelho removidos.', 'info');
+      showToast('Conta Desconectada', 'Sessão, cache e vínculo deste aparelho removidos.', 'info');
       await bootstrapSSDEngine();
     }
 
@@ -4548,6 +4892,7 @@
       if (!document.getElementById('modal-create-folder').classList.contains('hidden')) { closeCreateFolderModal(); return true; }
       if (!document.getElementById('modal-forward-folder').classList.contains('hidden')) { closeForwardFolderModal(); return true; }
       if (!document.getElementById('modal-auto-sync').classList.contains('hidden')) { closeAutoSyncModal(); return true; }
+      if (!document.getElementById('modal-cache').classList.contains('hidden')) { closeCacheModal(); return true; }
       if (!document.getElementById('modal-about').classList.contains('hidden')) { closeAboutModal(); return true; }
       if (state.selectionMode) { toggleSelectionMode(false); return true; }
       if (state.previewItemKey) { closePreviewDrawer(true); return true; }
@@ -4574,6 +4919,7 @@
         closeCreateFolderModal();
         closeForwardFolderModal();
         closeAutoSyncModal();
+        closeCacheModal();
         closeAboutModal();
         if (state.selectionMode) toggleSelectionMode(false);
         if (state.previewItemKey) closePreviewDrawer(true);
@@ -4707,6 +5053,7 @@
           state.rawMessagesByKey.delete(k);
           state.favoriteKeys.delete(k);
           delete state.fileFolderMap[k];
+          deleteCachedThumbBlob(k);
         });
         state.cloudFiles = state.cloudFiles.filter(f => !state.selectedKeys.has(f.key));
         saveFavoriteKeys();
