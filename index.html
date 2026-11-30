@@ -3360,6 +3360,8 @@ async function uploadTaskResumableChunks(task) {
       state.activeFolderId = null;
       state.previewItemKey = null;
       state.confirmDeleteKey = null;
+      state.pauseThumbsForPreview = false;
+      state.activeThumbWorkers = 0;
       toggleSelectionMode(false);
       closePreviewDrawer(false);
       switchView('workspace');
@@ -3950,6 +3952,10 @@ async function uploadTaskResumableChunks(task) {
             if (cachedBlob && cachedBlob.size > 0) {
               applyThumbBlobToCard(fileKey, cachedBlob);
               return;
+            }
+            
+            if (!state.client.connected) {
+              try { await state.client.connect(); } catch (e) {}
             }
 
             let data = null;
@@ -5441,6 +5447,19 @@ async function loadPdfIntoCanvas(fileKey, canvasId, pageNum = 1, scale = 1.2) {
         const hasActive = state.uploadQueue.some(t => ['uploading', 'queued', 'finalizing'].includes(t.status));
         if (!hasActive) notifyNativeBackgroundUpload(false);
       }, 1500);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.isUnlocked && !document.getElementById('view-workspace').classList.contains('hidden')) {
+        state.pauseThumbsForPreview = false;
+        if (state.client && !state.client.connected) {
+          state.client.connect().catch(() => {});
+        }
+        setTimeout(() => {
+          initThumbObserver();
+          processThumbnailQueue();
+        }, 400);
+      }
     });
 
     window.addEventListener('DOMContentLoaded', async () => {
